@@ -129,6 +129,15 @@ export class FilePath {
     return exists(this.path)
   }
 
+  /**
+   * Returns an instantiated `DirPath` pointing to the parent directory of this file.
+   * - - - -
+   * @returns {DirPath}
+   */
+  getRoot(): DirPath {
+    return DirPath.of(this.root)
+  }
+
   // #region Static Methods
 
   /**
@@ -142,15 +151,6 @@ export class FilePath {
   }
 
   // #region Main Methods
-
-  /**
-   * Returns a new `DirPath` instance pointing to the folder where the file is.
-   * - - - -
-   * @returns {DirPath}
-   */
-  parent(): DirPath {
-    return DirPath.of(this.root)
-  }
 
   /**
    * Asynchronously computes a cryptographic hash from the contents of the file.

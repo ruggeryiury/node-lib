@@ -41,6 +41,7 @@
   - [`Compression` | `Cryptography`](#compression--cryptography)
     - [Compression Methods](#compression-methods)
     - [Cryptography Methods](#cryptography-methods)
+  - [`BufferMethods`](#buffermethods)
 
 # About
 
@@ -114,7 +115,7 @@ You can get systems stats of a file as an object using the `FilePath.stat()` (as
 
 ---
 
-- `parent()` &mdash; Returns a new `DirPath` instance pointing to the folder where the file is.
+- `getRoot()` &mdash; Returns an instantiated `DirPath` pointing to the parent directory of this file.
 
 ### Checking file existence
 
@@ -252,6 +253,10 @@ You can get systems stats of a directory as an object using the `DirPath.stat()`
 
 - `gotoDir(directoryName: string)` &mdash; Returns a new instantiated `DirPath`, resolving the path to a new directory relative from this directory path.
 - `gotoFile(fileName: string)` &mdash; Returns a new instantiated `DirPath`, resolving the path to a new directory relative from this directory path.
+
+---
+
+- `getRoot()` &mdash; Returns an instantiated `DirPath` pointing to the parent directory of this directory.
 
 ### Checking directory existence
 
@@ -478,3 +483,9 @@ The `Compression` and `Cryptography` classes contain static methods only, wrappe
 - `sign` &mdash; Calculates and returns the signature for `data` using the given private key and algorithm.
 - `timingSafeEqual` &mdash; Compares two values in constant time to help prevent timing attacks.
 - `verify` &mdash; Verifies the given signature for `data` using the given key and algorithm.
+
+## `BufferMethods`
+
+A class with static methods related to Buffer manipulation and creation.
+
+- `numberToBuffer` &mdash; Converts an integer into a Buffer of the specified bit size. Supports signed and unsigned 8-bit, 16-bit, 24-bit, 32-bit, 48-bit, and 64-bit integers in both little-endian and big-endian byte order. `BigInt` values always use 64 bits when `bits` is omitted.

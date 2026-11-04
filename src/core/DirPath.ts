@@ -82,6 +82,15 @@ export class DirPath {
     return exists(this.path)
   }
 
+  /**
+   * Returns an instantiated `DirPath` pointing to the parent directory of this directory.
+   * - - - -
+   * @returns {DirPath}
+   */
+  getRoot(): DirPath {
+    return DirPath.of(this.root)
+  }
+
   // #region Static Methods
 
   /**
